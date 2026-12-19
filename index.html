@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="РемДом — демонстрационный сайт ремонтно-строительной компании. Ремонт квартир, отделка помещений и консультация.">
+  <meta name="theme-color" content="#17231f">
+  <title>РемДом — ремонт и отделка под ключ</title>
+  <style>
+    :root {
+      --ink:#17231f; --muted:#66736d; --green:#2f8b62; --green-dark:#236c4b;
+      --pale:#edf5ef; --paper:#fbfcfa; --line:#e4eae5; --white:#fff;
+      --radius:18px; --shadow:0 16px 45px rgba(23,35,31,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea,select{font:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .top{background:var(--ink);color:#dce7df;font-size:13px}
+    .top .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+    header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.7px}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:900}
+    .links{display:flex;gap:25px;color:#4f5c55;font-size:14px}
+    .links a:hover{color:var(--green)}
+    .phone{font-weight:700;white-space:nowrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:14px 21px;background:var(--green);color:white;font-weight:700;cursor:pointer;transition:.2s}
+    .btn:hover{background:var(--green-dark);transform:translateY(-1px)}
+    .btn.light{background:white;color:var(--ink);border:1px solid var(--line)}
+    .hero{padding:64px 0 70px;background:linear-gradient(115deg,#f1f6f1 0%,#f8faf7 55%,#e7f0e9 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green-dark);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+    h1{font-size:clamp(38px,5.3vw,62px);line-height:1.06;letter-spacing:-2.6px;margin:18px 0}
+    .lead{font-size:18px;color:#58665e;max-width:530px;margin:0 0 28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .note{font-size:12px;color:#718078;margin-top:18px}
+    .hero-photo{height:440px;border-radius:28px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+    .hero-photo img{width:100%;height:100%;object-fit:cover}
+    .photo-label{position:absolute;left:20px;bottom:20px;background:#fff;padding:15px 18px;border-radius:14px;box-shadow:var(--shadow);font-size:13px;color:var(--muted)}
+    .photo-label strong{display:block;color:var(--ink);font-size:18px}
+    section{padding:78px 0}
+    .section-head{max-width:650px;margin-bottom:34px}
+    .kicker{color:var(--green);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+    h2{font-size:clamp(29px,4vw,42px);line-height:1.15;letter-spacing:-1.3px;margin:10px 0 12px}
+    .sub{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+    .card img{width:100%;height:190px;object-fit:cover;display:block}
+    .card-body{padding:22px}
+    .card h3{margin:0 0 8px;font-size:19px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .features{background:var(--ink);color:white}
+    .features .sub{color:#bdc9c1}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+    .feature{padding:22px;border:1px solid #3b4942;border-radius:16px;background:#202e27}
+    .feature-icon{font-size:25px;margin-bottom:15px}
+    .feature strong{display:block;margin-bottom:7px}
+    .feature span{color:#bdc9c1;font-size:13px}
+    .work-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .work-grid img{width:100%;height:100%;min-height:220px;object-fit:cover;border-radius:18px}
+    .work-side{display:grid;gap:18px}
+    .work-side img{height:210px}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+    .step{border-top:2px solid var(--green);padding-top:18px}
+    .step b{display:block;font-size:13px;color:var(--green);margin-bottom:10px}
+    .step h3{font-size:17px;margin:0 0 7px}
+    .step p{font-size:14px;color:var(--muted);margin:0}
+    .cta{background:var(--pale)}
+    .cta-grid{display:grid;grid-template-columns:1fr .9fr;gap:50px;align-items:start}
+    .contact-box{background:white;padding:28px;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+    label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+    input,textarea,select{width:100%;border:1px solid #dce5de;border-radius:10px;padding:13px;background:#fff;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--green)}
+    textarea{min-height:95px;resize:vertical}
+    .contact-box .btn{width:100%;margin-top:16px}
+    .small{font-size:12px;color:var(--muted)}
+    footer{background:#111b16;color:#c5d0c8;padding:28px 0;font-size:13px}
+    footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .mobile-cta{display:none}
+    @media(max-width:850px){
+      .links{display:none}.hero-grid,.cta-grid{grid-template-columns:1fr;gap:30px}
+      .hero{padding:48px 0}.hero-photo{height:340px}
+      .cards{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr}.work-grid{grid-template-columns:1fr}
+      .work-grid>img{height:280px}.work-side{grid-template-columns:1fr 1fr}
+      section{padding:60px 0}
+    }
+    @media(max-width:560px){
+      .wrap{width:min(100% - 30px,1120px)}
+      .top .wrap{font-size:11px}.top .hide-mobile{display:none}
+      .nav{height:66px}.phone{font-size:13px}
+      .hero-photo{height:270px;border-radius:20px}
+      h1{letter-spacing:-1.7px}
+      .lead{font-size:16px}
+      .cards,.feature-grid,.steps,.work-side{grid-template-columns:1fr}
+      .card img{height:200px}
+      .work-side img{height:220px}
+      .hero-actions .btn{width:100%}
+      .mobile-cta{display:block;position:fixed;bottom:12px;left:12px;right:12px;z-index:20}
+      .mobile-cta .btn{width:100%;box-shadow:0 8px 25px rgba(0,0,0,.2)}
+      body{padding-bottom:68px}
+    }
+  </style>
+</head>
+<body>
+  <div class="top"><div class="wrap"><span>Ремонт и отделка помещений</span><span class="hide-mobile">Демонстрационный проект • Нижний Новгород</span><span>Пн–Сб: 9:00–19:00</span></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home"><span class="brand-mark">Р</span>РемДом</a>
+      <nav class="links"><a href="#services">Услуги</a><a href="#about">Преимущества</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
+      <a class="phone" href="tel:+78000000000">8 (800) 000-00-00</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Ремонт без лишних хлопот</div>
+          <h1>Ремонт, в котором всё <span style="color:var(--green)">под контролем</span></h1>
+          <p class="lead">Помогаем обновить квартиру или дом: от отдельных отделочных работ до комплексного ремонта. Согласуем объём, сроки и смету до начала работ.</p>
+          <div class="hero-actions"><a class="btn" href="#contacts">Обсудить мой ремонт</a><a class="btn light" href="#services">Посмотреть услуги</a></div>
+          <p class="note">Бесплатная первичная консультация. Условия и стоимость определяются после уточнения задачи.</p>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Современная светлая гостиная после ремонта">
+          <div class="photo-label"><strong>От идеи до результата</strong>Понятный план работ и смета</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Что мы делаем</div><h2>Услуги по ремонту и отделке</h2><p class="sub">Подберём решение под состояние помещения, ваши пожелания и бюджет.</p></div>
+        <div class="cards">
+          <article class="card"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Интерьер квартиры"><div class="card-body"><h3>Ремонт квартир</h3><p>Комплексное обновление помещений, отделка комнат и помощь с планированием работ.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=80" alt="Отделка ванной комнаты"><div class="card-body"><h3>Ванные и санузлы</h3><p>Обновление ванной комнаты, отделочные работы и аккуратная установка элементов.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80" alt="Отделка кухни"><div class="card-body"><h3>Внутренняя отделка</h3><p>Шпаклёвка, покраска, подготовка стен и потолков, укладка покрытий.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="about">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Наш подход</div><h2>Понятно на каждом этапе</h2><p class="sub">Для заказчика важно понимать, что входит в работу, сколько это стоит и что будет дальше.</p></div>
+        <div class="feature-grid">
+          <div class="feature"><div class="feature-icon">✓</div><strong>Смета до старта</strong><span>Состав работ и ориентир по стоимости согласуются заранее.</span></div>
+          <div class="feature"><div class="feature-icon">⌂</div><strong>Один контакт</strong><span>Обсуждение задачи и рабочих вопросов в одном месте.</span></div>
+          <div class="feature"><div class="feature-icon">◷</div><strong>Планирование</strong><span>Согласуем последовательность и ориентировочные сроки.</span></div>
+          <div class="feature"><div class="feature-icon">✦</div><strong>Внимание к деталям</strong><span>Аккуратность и контроль важных этапов отделки.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Примеры интерьеров</div><h2>Вдохновение для вашего ремонта</h2><p class="sub">На демонстрационном сайте использованы фотографии интерьеров из фотобанка. Замените их на собственные фотографии реальных объектов клиента.</p></div>
+        <div class="work-grid">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=85" alt="Пример современного интерьера">
+          <div class="work-side">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Светлая гостиная">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Современная кухня">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Как работаем</div><h2>Четыре простых шага</h2></div>
+        <div class="steps">
+          <div class="step"><b>01 / Заявка</b><h3>Обсуждаем задачу</h3><p>Уточняем тип помещения, пожелания и желаемый результат.</p></div>
+          <div class="step"><b>02 / Расчёт</b><h3>Готовим смету</h3><p>Определяем перечень работ, материалы и ориентировочные сроки.</p></div>
+          <div class="step"><b>03 / Работы</b><h3>Выполняем ремонт</h3><p>Двигаемся по согласованному плану и держим связь с заказчиком.</p></div>
+          <div class="step"><b>04 / Приёмка</b><h3>Проверяем результат</h3><p>Осматриваем выполненные работы и обсуждаем завершение проекта.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contacts">
+      <div class="wrap cta-grid">
+        <div>
+          <div class="kicker">Связаться с нами</div>
+          <h2>Расскажите, что хотите изменить</h2>
+          <p class="sub">Оставьте контакты и кратко опишите задачу. Мы свяжемся с вами, уточним детали и подскажем следующий шаг.</p>
+          <p style="margin-top:24px"><strong>Телефон:</strong> <a href="tel:+78000000000">8 (800) 000-00-00</a><br><strong>Город:</strong> Нижний Новгород</p>
+          <p class="small">Внимание: контакты на этом демонстрационном сайте вымышлены. Перед публикацией замените их на данные реального исполнителя.</p>
+        </div>
+        <form class="contact-box" id="leadForm">
+          <h3 style="margin:0 0 5px">Заявка на консультацию</h3>
+          <p class="small">Демонстрационная форма — откроет почтовую программу с подготовленным письмом.</p>
+          <label for="name">Ваше имя</label><input id="name" name="name" placeholder="Например, Алексей" required>
+          <label for="tel">Телефон</label><input id="tel" name="tel" type="tel" placeholder="+7 (___) ___-__-__" required>
+          <label for="service">Какая услуга интересует?</label>
+          <select id="service" name="service"><option>Ремонт квартиры</option><option>Ванная и санузел</option><option>Внутренняя отделка</option><option>Другое</option></select>
+          <label for="message">Кратко о задаче</label><textarea id="message" name="message" placeholder="Что нужно сделать?"></textarea>
+          <button class="btn" type="submit">Подготовить заявку</button>
+          <p class="small">Нажимая кнопку, вы соглашаетесь на обработку данных в рамках демонстрации. Для реального сайта нужна полноценная политика конфиденциальности и корректное согласие.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>© <span id="year"></span> РемДом. Демонстрационный проект.</span><span>Сайт разработан для портфолио веб-студии.</span></div></footer>
+  <div class="mobile-cta"><a class="btn" href="#contacts">Оставить заявку</a></div>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = new FormData(this);
+      const subject = encodeURIComponent('Заявка с сайта РемДом (демо)');
+      const body = encodeURIComponent(
+        'Имя: ' + data.get('name') + '\\nТелефон: ' + data.get('tel') +
+        '\\nУслуга: ' + data.get('service') + '\\nКомментарий: ' + data.get('message')
+      );
+      // Замените demo@example.com на реальную почту владельца сайта.
+      window.location.href = 'mailto:demo@example.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
